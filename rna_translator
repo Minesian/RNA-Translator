@@ -1,0 +1,69 @@
+codons = {
+    "UUU": "Phe", "CUU": "Leu", "AUU": "Ile", "GUU": "Val",
+    "UUC": "Phe", "CUC": "Leu", "AUC": "Ile", "GUC": "Val",
+    "UUA": "Leu", "CUA": "Leu", "AUA": "Ile", "GUA": "Val",
+    "UUG": "Leu", "CUG": "Leu", "AUG": "Met", "GUG": "Val",
+    "UCU": "Ser", "CCU": "Pro", "ACU": "Thr", "GCU": "Ala",
+    "UCC": "Ser", "CCC": "Pro", "ACC": "Thr", "GCC": "Ala",
+    "UCA": "Ser", "CCA": "Pro", "ACA": "Thr", "GCA": "Ala",
+    "UCG": "Ser", "CCG": "Pro", "ACG": "Thr", "GCG": "Ala",
+    "UAU": "Tyr", "CAU": "His", "AAU": "Asn", "GAU": "Asp",
+    "UAC": "Tyr", "CAC": "His", "AAC": "Asn", "GAC": "Asp",
+    "UAA": "   ", "CAA": "Gln", "AAA": "Lys", "GAA": "Glu",
+    "UAG": "   ", "CAG": "Gln", "AAG": "Lys", "GAG": "Glu",
+    "UGU": "Cys", "CGU": "Arg", "AGU": "Ser", "GGU": "Gly",
+    "UGC": "Cys", "CGC": "Arg", "AGC": "Ser", "GGC": "Gly",
+    "UGA": "   ", "CGA": "Arg", "AGA": "Arg", "GGA": "Gly",
+    "UGG": "trp", "CGG": "Arg", "AGG": "Arg", "GGG": "Gly",
+}
+
+codonsize = 3
+
+rnaseq = input("RNA sequence: ").upper()
+nnuc = len(rnaseq)
+
+nucleos = set("AUGC")
+valid = set(rnaseq).issubset(nucleos)
+
+aaseq = []
+
+def rna_aa():
+
+    if valid == False:
+        print("RNA sequence has invalid nucleotides.")
+        return
+
+    else:
+        for i in range(0, nnuc, codonsize):
+
+            codon = rnaseq[i : i + codonsize]
+
+            if codon in codons:
+                aaseq.append(codons[codon])
+
+            if codons[codon] == "   ":
+                break
+
+    return "-".join(aaseq)
+
+#replay
+running = True
+
+while running:
+
+    sequence = rna_aa()
+    if sequence is not None:
+        print(f"Amino acid sequence: {sequence}")
+
+    while True:
+        again = input("Replay? (y/n): ")
+        if again == "y":
+            break
+
+        if again == "n":
+            running = False
+            print("Done.")
+            break
+
+        else:  
+            print("Invalid input. Please enter 'y' or 'n'.")
