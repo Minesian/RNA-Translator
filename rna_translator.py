@@ -53,7 +53,7 @@ def rna_aa():
     aaseq = []
 
     # invalid nucleotides
-    if valid == False:
+    if not valid:
         print("RNA sequence has invalid nucleotides.")
         return
 
@@ -94,7 +94,7 @@ def rna_aa():
         if hyphens == "y":
             if (len(rnaseq) % 3) != 0:
                 return f"""{'-'.join(aaseq)}
-{(len(rnaseq) % 3)} nucleotides did not make a complete base."""
+{(len(rnaseq) % 3)} trailing bases did not make a complete codon."""
             else:
                 return "-".join(aaseq)
 
@@ -102,7 +102,7 @@ def rna_aa():
         elif hyphens == "n":
             if (len(rnaseq) % 3) != 0:
                 return f"""{''.join(aaseq)}
-{(len(rnaseq) % 3)} nucleotides did not make a complete base."""
+{(len(rnaseq) % 3)} trailing bases did not make a complete codon."""
             
             else:
                 return "".join(aaseq)
@@ -121,7 +121,7 @@ while running:
         print(f"Amino acid sequence: {sequence}")
 
     while True:
-        again = input("Replay? (y/n): ")
+        again = input("Replay? (y/n): ").lower()
         if again == "y":
             break
 
