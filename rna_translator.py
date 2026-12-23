@@ -101,7 +101,7 @@ def rna_aa():
         #hyphens and trailing bases
         elif hyphens == "n":
             if (len(rnaseq) % 3) != 0:
-                return f"""{'-'.join(aaseq)}
+                return f"""{''.join(aaseq)}
 {(len(rnaseq) % 3)} nucleotides did not make a complete base."""
             
             else:
