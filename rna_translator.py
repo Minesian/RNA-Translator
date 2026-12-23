@@ -1,6 +1,3 @@
-# Made by Minesian
-
-# 3 letter abbrevations
 tcodons = {
     "UUU": "Phe", "CUU": "Leu", "AUU": "Ile", "GUU": "Val",
     "UUC": "Phe", "CUC": "Leu", "AUC": "Ile", "GUC": "Val",
@@ -17,10 +14,9 @@ tcodons = {
     "UGU": "Cys", "CGU": "Arg", "AGU": "Ser", "GGU": "Gly",
     "UGC": "Cys", "CGC": "Arg", "AGC": "Ser", "GGC": "Gly",
     "UGA": "   ", "CGA": "Arg", "AGA": "Arg", "GGA": "Gly",
-    "UGG": "trp", "CGG": "Arg", "AGG": "Arg", "GGG": "Gly",
+    "UGG": "Trp", "CGG": "Arg", "AGG": "Arg", "GGG": "Gly",
 }
 
-# 1 letter abbrevations
 ucodons = {
     "UUU": "F", "CUU": "L", "AUU": "I", "GUU": "V",
     "UUC": "F", "CUC": "L", "AUC": "I", "GUC": "V",
@@ -40,7 +36,6 @@ ucodons = {
     "UGG": "W", "CGG": "R", "AGG": "R", "GGG": "G",
 }
 
-# translator
 def rna_aa():
 
     codonsize = 3
@@ -53,46 +48,56 @@ def rna_aa():
 
     aaseq = []
 
-# filter sequences with nucleotides that arent AUGC
     if valid == False:
         print("RNA sequence has invalid nucleotides.")
         return
 
+    if nnuc % 3 == 0:
+
+            abbreviation = input("Should the amino acids have one or three letter abbreviations? (1/3): ")
+            
+            if abbreviation == "1":
+                for i in range(0, nnuc, codonsize):
+
+                    codon = rnaseq[i : i + codonsize]
+
+                    if codon in ucodons:
+                        aaseq.append(ucodons[codon])
+
+                    if ucodons[codon] == " ":
+                        break
+
+            elif abbreviation == "3":
+
+                for i in range(0, nnuc, codonsize):
+
+                    codon = rnaseq[i : i + codonsize]
+
+                    if codon in tcodons:
+                        aaseq.append(tcodons[codon])
+
+                    if tcodons[codon] == "   ":
+                        break
+
+            else:
+                print("Invalid input.")
+                return
+
+            hyphens = input("Put hyphens between the amino acids? (y/n): ").lower()
+
+            if hyphens == "y":
+                return "-".join(aaseq)
+            
+            elif hyphens == "n":
+                return "".join(aaseq)
+            
+            else:
+                print("Invalid input.")
+
     else:
-
-        abbreviation = input("Should the amino acids have one or three letter abbreviations? (1/3): ")
-
-        # 1 letter abbreviation translation
-        if abbreviation == "1":
-            for i in range(0, nnuc, codonsize):
-
-                codon = rnaseq[i : i + codonsize]
-
-                if codon in ucodons:
-                    aaseq.append(ucodons[codon])
-
-                if ucodons[codon] == " ":
-                    break
-
-        # 3 letter abbreviation translation
-        elif abbreviation == "3":
-
-            for i in range(0, nnuc, codonsize):
-
-                codon = rnaseq[i : i + codonsize]
-
-                if codon in tcodons:
-                    aaseq.append(tcodons[codon])
-
-                if tcodons[codon] == "   ":
-                    break
-
-        else:
-            print("Invalid input.")
-            return
-
-        return "-".join(aaseq)
-
+        print("invalid number of nucleotides.")
+        return
+    
 #replay
 running = True
 
