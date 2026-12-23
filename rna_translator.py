@@ -1,3 +1,7 @@
+# Made by Minesian
+
+# 3 letter abbrevations
+tcodons = {
     "UUU": "Phe", "CUU": "Leu", "AUU": "Ile", "GUU": "Val",
     "UUC": "Phe", "CUC": "Leu", "AUC": "Ile", "GUC": "Val",
     "UUA": "Leu", "CUA": "Leu", "AUA": "Ile", "GUA": "Val",
@@ -16,6 +20,7 @@
     "UGG": "trp", "CGG": "Arg", "AGG": "Arg", "GGG": "Gly",
 }
 
+# 1 letter abbrevations
 ucodons = {
     "UUU": "F", "CUU": "L", "AUU": "I", "GUU": "V",
     "UUC": "F", "CUC": "L", "AUC": "I", "GUC": "V",
@@ -35,6 +40,7 @@ ucodons = {
     "UGG": "W", "CGG": "R", "AGG": "R", "GGG": "G",
 }
 
+# translator
 def rna_aa():
 
     codonsize = 3
@@ -47,6 +53,7 @@ def rna_aa():
 
     aaseq = []
 
+# filter sequences with nucleotides that arent AUGC
     if valid == False:
         print("RNA sequence has invalid nucleotides.")
         return
@@ -54,7 +61,8 @@ def rna_aa():
     else:
 
         abbreviation = input("Should the amino acids have one or three letter abbreviations? (1/3): ")
-        
+
+        # 1 letter abbreviation translation
         if abbreviation == "1":
             for i in range(0, nnuc, codonsize):
 
@@ -66,6 +74,7 @@ def rna_aa():
                 if ucodons[codon] == " ":
                     break
 
+        # 3 letter abbreviation translation
         elif abbreviation == "3":
 
             for i in range(0, nnuc, codonsize):
