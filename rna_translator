@@ -1,4 +1,3 @@
-codons = {
     "UUU": "Phe", "CUU": "Leu", "AUU": "Ile", "GUU": "Val",
     "UUC": "Phe", "CUC": "Leu", "AUC": "Ile", "GUC": "Val",
     "UUA": "Leu", "CUA": "Leu", "AUA": "Ile", "GUA": "Val",
@@ -17,34 +16,73 @@ codons = {
     "UGG": "trp", "CGG": "Arg", "AGG": "Arg", "GGG": "Gly",
 }
 
-codonsize = 3
-
-rnaseq = input("RNA sequence: ").upper()
-nnuc = len(rnaseq)
-
-nucleos = set("AUGC")
-valid = set(rnaseq).issubset(nucleos)
-
-aaseq = []
+ucodons = {
+    "UUU": "F", "CUU": "L", "AUU": "I", "GUU": "V",
+    "UUC": "F", "CUC": "L", "AUC": "I", "GUC": "V",
+    "UUA": "L", "CUA": "L", "AUA": "I", "GUA": "V",
+    "UUG": "L", "CUG": "L", "AUG": "M", "GUG": "V",
+    "UCU": "S", "CCU": "P", "ACU": "T", "GCU": "A",
+    "UCC": "S", "CCC": "P", "ACC": "T", "GCC": "A",
+    "UCA": "S", "CCA": "P", "ACA": "T", "GCA": "A",
+    "UCG": "S", "CCG": "P", "ACG": "T", "GCG": "A",
+    "UAU": "Y", "CAU": "H", "AAU": "N", "GAU": "D",
+    "UAC": "Y", "CAC": "H", "AAC": "N", "GAC": "D",
+    "UAA": " ", "CAA": "Q", "AAA": "K", "GAA": "E",
+    "UAG": " ", "CAG": "Q", "AAG": "K", "GAG": "E",
+    "UGU": "C", "CGU": "R", "AGU": "S", "GGU": "G",
+    "UGC": "C", "CGC": "R", "AGC": "S", "GGC": "G",
+    "UGA": " ", "CGA": "R", "AGA": "R", "GGA": "G",
+    "UGG": "W", "CGG": "R", "AGG": "R", "GGG": "G",
+}
 
 def rna_aa():
+
+    codonsize = 3
+
+    rnaseq = input("RNA sequence: ").upper()
+    nnuc = len(rnaseq)
+
+    nucleos = set("AUGC")
+    valid = set(rnaseq).issubset(nucleos)
+
+    aaseq = []
 
     if valid == False:
         print("RNA sequence has invalid nucleotides.")
         return
 
     else:
-        for i in range(0, nnuc, codonsize):
 
-            codon = rnaseq[i : i + codonsize]
+        abbreviation = input("Should the amino acids have one or three letter abbreviations? (1/3): ")
+        
+        if abbreviation == "1":
+            for i in range(0, nnuc, codonsize):
 
-            if codon in codons:
-                aaseq.append(codons[codon])
+                codon = rnaseq[i : i + codonsize]
 
-            if codons[codon] == "   ":
-                break
+                if codon in ucodons:
+                    aaseq.append(ucodons[codon])
 
-    return "-".join(aaseq)
+                if ucodons[codon] == " ":
+                    break
+
+        elif abbreviation == "3":
+
+            for i in range(0, nnuc, codonsize):
+
+                codon = rnaseq[i : i + codonsize]
+
+                if codon in tcodons:
+                    aaseq.append(tcodons[codon])
+
+                if tcodons[codon] == "   ":
+                    break
+
+        else:
+            print("Invalid input.")
+            return
+
+        return "-".join(aaseq)
 
 #replay
 running = True
